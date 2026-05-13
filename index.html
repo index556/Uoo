@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قطة متحركة</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(to bottom,#1a1a2e,#16213e);
+}
+
+/* النجوم */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image:
+    radial-gradient(white 1px, transparent 1px);
+    background-size:50px 50px;
+    opacity:0.3;
+}
+
+/* القطة */
+.cat{
+    position:relative;
+    width:260px;
+    height:220px;
+    animation:float 2s infinite ease-in-out;
+}
+
+/* الجسم */
+.body{
+    position:absolute;
+    width:150px;
+    height:90px;
+    background:#ff9900;
+    border-radius:80px;
+    top:90px;
+    left:55px;
+    box-shadow:0 0 20px #ff9900aa;
+}
+
+/* الرأس */
+.head{
+    position:absolute;
+    width:100px;
+    height:100px;
+    background:#ffaa22;
+    border-radius:50%;
+    top:35px;
+    left:140px;
+}
+
+/* الأذن */
+.ear{
+    position:absolute;
+    width:35px;
+    height:35px;
+    background:#ff8800;
+    clip-path:polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.ear.left{
+    top:-20px;
+    left:10px;
+    transform:rotate(-10deg);
+}
+
+.ear.right{
+    top:-20px;
+    right:10px;
+    transform:rotate(10deg);
+}
+
+/* العين */
+.eye{
+    position:absolute;
+    width:12px;
+    height:18px;
+    background:#00ffcc;
+    border-radius:50%;
+    top:35px;
+    animation:blink 3s infinite;
+}
+
+.eye.left{
+    left:25px;
+}
+
+.eye.right{
+    right:25px;
+}
+
+@keyframes blink{
+    0%,95%,100%{
+        transform:scaleY(1);
+    }
+    97%{
+        transform:scaleY(0.1);
+    }
+}
+
+/* الأنف */
+.nose{
+    position:absolute;
+    width:12px;
+    height:10px;
+    background:pink;
+    border-radius:50%;
+    top:58px;
+    left:44px;
+}
+
+/* الشوارب */
+.whisker{
+    position:absolute;
+    width:40px;
+    height:2px;
+    background:white;
+}
+
+.w1{
+    top:60px;
+    left:-25px;
+    transform:rotate(10deg);
+}
+
+.w2{
+    top:70px;
+    left:-25px;
+}
+
+.w3{
+    top:60px;
+    right:-25px;
+    transform:rotate(-10deg);
+}
+
+.w4{
+    top:70px;
+    right:-25px;
+}
+
+/* الأرجل */
+.leg{
+    position:absolute;
+    width:18px;
+    height:60px;
+    background:#cc7700;
+    border-radius:20px;
+    top:160px;
+    animation:walk 0.5s infinite alternate;
+}
+
+.leg1{left:70px;}
+.leg2{left:105px; animation-delay:0.2s;}
+.leg3{left:150px;}
+.leg4{left:185px; animation-delay:0.2s;}
+
+@keyframes walk{
+    from{
+        transform:rotate(10deg);
+    }
+    to{
+        transform:rotate(-10deg);
+    }
+}
+
+/* الذيل */
+.tail{
+    position:absolute;
+    width:90px;
+    height:18px;
+    background:#cc7700;
+    border-radius:20px;
+    top:95px;
+    left:-20px;
+    transform-origin:right center;
+    animation:tail 0.4s infinite alternate;
+}
+
+@keyframes tail{
+    from{
+        transform:rotate(20deg);
+    }
+    to{
+        transform:rotate(-20deg);
+    }
+}
+
+/* حركة القطة */
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cat">
+
+    <div class="tail"></div>
+
+    <div class="body"></div>
+
+    <div class="head">
+
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+
+        <div class="nose"></div>
+
+        <div class="whisker w1"></div>
+        <div class="whisker w2"></div>
+        <div class="whisker w3"></div>
+        <div class="whisker w4"></div>
+
+    </div>
+
+    <div class="leg leg1"></div>
+    <div class="leg leg2"></div>
+    <div class="leg leg3"></div>
+    <div class="leg leg4"></div>
+
+</div>
+
+</body>
+  </html>
